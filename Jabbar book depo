@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>जबर बुक डिपो - आपकी विश्वसनीय किताब और स्टेशनरी की दुकान</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Nirmala UI', sans-serif;
+        }
+        
+        :root {
+            --primary: #4CAF50;
+            --secondary: #FF9800;
+            --accent: #2196F3;
+            --light: #f9f9f9;
+            --dark: #333;
+            --text: #444;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* हेडर स्टाइल */
+        header {
+            background: linear-gradient(135deg, var(--primary), #2E7D32);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo img {
+            height: 60px;
+            width: auto;
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .logo p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* हीरो सेक्शन */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?ixlib=rb-4.0.3') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #F57C00;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* सेक्शन स्टाइल */
+        section {
+            padding: 70px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            color: var(--text);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* हमारे बारे में सेक्शन */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* उत्पाद सेक्शन */
+        .products {
+            background-color: var(--light);
+        }
+        
+        .product-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .category-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .category-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .category-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .category-card:hover .category-image img {
+            transform: scale(1.1);
+        }
+        
+        .category-content {
+            padding: 20px;
+        }
+        
+        .category-content h3 {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .category-content p {
+            color: var(--text);
+            margin-bottom: 15px;
+        }
+        
+        /* गैलरी सेक्शन */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 250px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            padding: 20px;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        /* संपर्क सेक्शन */
+        .contact {
+            background-color: var(--light);
+        }
+        
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+        
+        .contact-details h4 {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .contact-details p {
+            color: var(--text);
+        }
+        
+        .map {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 300px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* फुटर */
+        footer {
+            background: linear-gradient(135deg, var(--dark), #000);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+        
+        .footer-column p {
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        /* रेस्पॉन्सिव डिजाइन */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .product-categories {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .logo {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                gap: 10px;
+            }
+            
+            nav a {
+                font-size: 14px;
+            }
+            
+            .hero {
+                padding: 60px 20px;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            section {
+                padding: 50px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- हेडर -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-book-open fa-3x"></i>
+                <div class="logo-text">
+                    <h1>जबर बुक डिपो</h1>
+                    <p>आपकी विश्वसनीय किताब और स्टेशनरी की दुकान</p>
+                </div>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#home">मुख्य पृष्ठ</a></li>
+                    <li><a href="#about">हमारे बारे में</a></li>
+                    <li><a href="#products">उत्पाद</a></li>
+                    <li><a href="#gallery">गैलरी</a></li>
+                    <li><a href="#contact">संपर्क करें</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- हीरो सेक्शन -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h2>जबर बुक डिपो में आपका स्वागत है</h2>
+            <p>आपकी भरोसेमंद दुकान जहाँ किताबें, स्टेशनरी, बस्ते, स्पोर्ट्स सामान, सिलाई मशीन एक्सेसरीज़ और कॉस्मेटिक प्रोडक्ट्स एक ही जगह पर मिलते हैं।</p>
+            <p>👉 बेहतर क्वालिटी और उचित दाम</p>
+            <a href="#products" class="btn">हमारे उत्पाद देखें</a>
+        </div>
+    </section>
+
+    <!-- हमारे बारे में सेक्शन -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>हमारे बारे में</h2>
+                <p>जबर बुक डिपो – आपकी ज़रूरत का साथी</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>हमारी कहानी</h3>
+                    <p>हम कई सालों से ग्राहकों को भरोसेमंद और किफ़ायती सामान उपलब्ध कराते आ रहे हैं। हमारा उद्देश्य है कि हर ग्राहक को उसकी ज़रूरत की चीज़ें एक ही जगह पर आसानी से मिल जाए।</p>
+                    
+                    <h3>हमारे यहाँ मिलता है:</h3>
+                    <ul>
+                        <li>सभी प्रकार की स्कूल और कॉलेज की किताबें, नोटबुक</li>
+                        <li>ऑफिस और स्कूल स्टेशनरी</li>
+                        <li>स्कूल बैग और बैकपैक</li>
+                        <li>खेल सामान (क्रिकेट, बैडमिंटन, कैरम, फुटबॉल आदि)</li>
+                        <li>सिलाई मशीन एक्सेसरीज़ और धागे</li>
+                        <li>कॉस्मेटिक्स और सौंदर्य उत्पाद</li>
+                    </ul>
+                </div>
+                
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="जबर बुक डिपो स्टोर">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- उत्पाद सेक्शन -->
+    <section id="products" class="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>हमारे उत्पाद</h2>
+                <p>बेहतर क्वालिटी और उचित दाम वाले उत्पाद</p>
+            </div>
+            
+            <div class="product-categories">
+                <!-- उत्पाद 1 -->
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="किताबें और स्टेशनरी">
+                    </div>
+                    <div class="category-content">
+                        <h3>किताबें और स्टेशनरी</h3>
+                        <p>पाठ्यपुस्तकें, नोटबुक, पेन, पेंसिल, फाइलें, कला सामग्री</p>
+                    </div>
+                </div>
+                
+                <!-- उत्पाद 2 -->
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="स्कूल बैग">
+                    </div>
+                    <div class="category-content">
+                        <h3>स्कूल बैग</h3>
+                        <p>छात्रों के लिए मजबूत और स्टाइलिश स्कूल बैग</p>
+                    </div>
+                </div>
+                
+                <!-- उत्पाद 3 -->
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1534653299134-96a171bced81?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="खेल सामान">
+                    </div>
+                    <div class="category-content">
+                        <h3>खेल सामान</h3>
+                        <p>क्रिकेट बैट, गेंद, बैडमिंटन, कैरम, फुटबॉल आदि</p>
+                    </div>
+                </div>
+                
+                <!-- उत्पाद 4 -->
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="सिलाई एक्सेसरीज़">
+                    </div>
+                    <div class="category-content">
+                        <h3>सिलाई एक्सेसरीज़</h3>
+                        <p>सिलाई मशीन के पुर्जे, धागे और एक्सेसरीज़</p>
+                    </div>
+                </div>
+                
+                <!-- उत्पाद 5 -->
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="कॉस्मेटिक्स">
+                    </div>
+                    <div class="category-content">
+                        <h3>कॉस्मेटिक्स</h3>
+                        <p>दैनिक उपयोग और सौंदर्य उत्पाद</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- गैलरी सेक्शन -->
+    <section id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>गैलरी</h2>
+                <p>हमारे उत्पादों और स्टोर की झलक</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1566150902887-9679ecc155ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="स्टोर इंटीरियर">
+                    <div class="gallery-overlay">
+                        <h3>स्टोर इंटीरियर</h3>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="किताबों का संग्रह">
+                    <div class="gallery-overlay">
+                        <h3>किताबों का संग्रह</h3>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="स्टेशनरी">
+                    <div class="gallery-overlay">
+                        <h3>स्टेशनरी</h3>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="स्कूल बैग">
+                    <div class="gallery-overlay">
+                        <h3>स्कूल बैग</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- संपर्क सेक्शन -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>संपर्क करें</h2>
+                <p>हमें संपर्क करने में संकोच न करें</p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>पता</h4>
+                            <p>123 मुख्य बाजार, सिटी सेंटर, भोपाल, मध्य प्रदेश 462001</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>मोबाइल नंबर</h4>
+                            <p>+91 9876543210</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>WhatsApp</h4>
+                            <p>+91 9876543210</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="far fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>खुलने का समय</h4>
+                            <p>सुबह 9:00 बजे – रात 10:00 बजे</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3665.363391140655!2d77.433228974749!3d23.25926807901815!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x397c421ba6d0000f%3A0x5de46d89e2e4c91f!2sBhopal%2C%20Madhya%20Pradesh!5e0!3m2!1sen!2sin!4v1687858901231!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- फुटर -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>जबर बुक डिपो</h3>
+                    <p>किताबें, स्टेशनरी, खेल सामान और बहुत कुछ के लिए आपकी एक-स्तरीय दुकान। बेहतर क्वालिटी और उचित दाम।</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>त्वरित लिंक</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">मुख्य पृष्ठ</a></li>
+                        <li><a href="#about">हमारे बारे में</a></li>
+                        <li><a href="#products">उत्पाद</a></li>
+                        <li><a href="#gallery">गैलरी</a></li>
+                        <li><a href="#contact">संपर्क करें</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>उत्पाद</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">किताबें और स्टेशनरी</a></li>
+                        <li><a href="#">स्कूल बैग</a></li>
+                        <li><a href="#">खेल सामान</a></li>
+                        <li><a href="#">सिलाई एक्सेसरीज़</a></li>
+                        <li><a href="#">कॉस्मेटिक्स</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>संपर्क जानकारी</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 मुख्य बाजार, भोपाल, MP</p>
+                    <p><i class="fas fa-phone"></i> +91 9876543210</p>
+                    <p><i class="fas fa-envelope"></i> info@jabbarbookdepo.com</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 जबर बुक डिपो. सर्वाधिकार सुरक्षित।</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // नेविगेशन लिंक के लिए स्मूथ स्क्रॉलिंग
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
